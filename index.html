@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zumar</title>
+<meta name="claude:search" content="Zumar is a Ramadan companion app built around one Name of Allah a day. Its home screen is an illustrated night scene of dunes, palms and hanging lanterns, with a glowing firefly companion who greets you and a large lantern holding today's Name. Below it you pick a feeling to find a Name, read five daily facts, or open family games.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Reem+Kufi:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--night:#141033;--dusk:#2a1b4f;--plum:#3b2156;--horizon:#f2a65a;--brass:#e9b764;--brass-deep:#b8873a;--teal:#3fb8a6;--teal-deep:#1f7f72;--rose:#e86f8a;--rose-deep:#b9465f;--parchment:#fbf3e2;--ink:#2a1f3d;--ink-soft:#6b5d7d}
+*{box-sizing:border-box;min-width:0;margin:0;padding:0}
+html{background:var(--plum)}
+body{font:16px/1.55 'Plus Jakarta Sans',sans-serif;color:var(--ink);overflow-x:clip}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit}
+:focus-visible{outline:3px solid var(--brass);outline-offset:3px;border-radius:14px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- ================= SCENE ================= -->
+<style>
+.scene{position:relative;height:min(78vh,700px);min-height:560px;overflow:hidden;
+  background:radial-gradient(90% 55% at 50% 100%,rgba(242,166,90,.75) 0%,rgba(242,166,90,.18) 40%,transparent 70%),linear-gradient(180deg,#0e0b26 0%,var(--night) 30%,var(--dusk) 65%,#5a2d5e 100%)}
+.scene svg.land{position:absolute;inset:auto 0 0 0;width:100%;height:46%}
+.stars{position:absolute;inset:0}
+.moon{position:absolute;top:8%;right:9%;width:clamp(48px,9vw,80px);filter:drop-shadow(0 0 24px rgba(251,231,184,.55))}
+.brand{position:absolute;top:22px;left:22px;z-index:3;font:700 30px/1 'Reem Kufi',sans-serif;color:var(--parchment);text-shadow:0 0 22px rgba(242,166,90,.45)}
+.brand small{display:block;font:500 13px/1.4 'Plus Jakarta Sans',sans-serif;color:rgba(251,243,226,.7);margin-top:6px}
+
+/* string of five lanterns = Did you know? */
+.garland{position:absolute;inset:0 0 auto 0;height:160px;z-index:2;pointer-events:none}
+.garland span{position:absolute;top:0;display:flex;flex-direction:column;align-items:center;animation:sway2 6s ease-in-out infinite;transform-origin:50% 0}
+.garland span i{width:1.5px;background:#b8873a}
+.garland span svg{width:26px;height:auto}
+@keyframes sway2{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
+@media (max-width:700px){.garland{display:none}}
+
+/* the big lantern holding today's Name */
+.big{position:absolute;left:50%;top:0;transform:translateX(-50%);z-index:3;display:flex;flex-direction:column;align-items:center;transform-origin:50% 0;animation:sway 7s ease-in-out infinite}
+@keyframes sway{0%,100%{transform:translateX(-50%) rotate(-1.4deg)}50%{transform:translateX(-50%) rotate(1.4deg)}}
+.big .chain{width:2px;height:clamp(70px,12vh,120px);background:linear-gradient(#b8873a,#e9b764)}
+.big svg{width:clamp(190px,46vw,250px);height:auto;filter:drop-shadow(0 0 40px rgba(255,214,120,.55)) drop-shadow(0 18px 24px rgba(0,0,0,.4))}
+.big:hover svg{filter:drop-shadow(0 0 60px rgba(255,214,120,.8)) drop-shadow(0 18px 24px rgba(0,0,0,.4))}
+.tag{margin-top:10px;background:rgba(20,16,51,.7);backdrop-filter:blur(6px);color:var(--parchment);border-radius:999px;padding:7px 16px;font-weight:700;font-size:14.5px;box-shadow:0 0 0 1px rgba(233,183,100,.4)}
+.tag span{color:var(--brass);font-weight:600}
+
+/* the firefly companion */
+.bug{position:absolute;z-index:4;left:6%;bottom:16%;display:flex;align-items:flex-end;gap:6px}
+.bug svg{width:clamp(78px,16vw,104px);animation:hover 3.2s ease-in-out infinite}
+@keyframes hover{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.bug .glow{animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:.75}50%{opacity:1}}
+.bubble{max-width:min(230px,52vw);background:var(--parchment);color:var(--ink);border-radius:18px 18px 18px 4px;padding:11px 14px;font-size:14px;line-height:1.4;font-weight:600;box-shadow:0 10px 24px -8px rgba(0,0,0,.5);margin-bottom:58px}
+.bubble b{color:var(--teal-deep)}
+@media (max-width:600px){
+  .big .chain{height:56px}
+  .big svg{width:150px}
+  .tag{font-size:13.5px;padding:6px 14px}
+  .bug{left:3%;bottom:9%}
+  .bug svg{width:72px}
+  .bubble{font-size:13px;max-width:62vw;margin-bottom:34px;padding:9px 12px}
+  .scene{min-height:600px}
+}
+</style>
+
+<section class="scene" aria-label="Today in Zumar">
+  <svg class="stars" id="stars" aria-hidden="true"></svg>
+  <svg class="moon" viewBox="0 0 64 64" aria-hidden="true"><defs><mask id="cr"><rect width="64" height="64" fill="#fff"/><circle cx="42" cy="24" r="22" fill="#000"/></mask></defs><circle cx="30" cy="32" r="24" fill="#fbe7b8" mask="url(#cr)"/></svg>
+
+  <div class="brand">Zumar<small>One Name of Allah a day</small></div>
+
+  <!-- dunes and palms -->
+  <svg class="land" viewBox="0 0 1200 400" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 210 C180 150 320 190 480 160 C640 130 760 190 920 165 C1050 145 1130 170 1200 160 V400 H0 Z" fill="#3a2253"/>
+    <path d="M0 270 C160 230 300 260 460 240 C640 215 800 270 980 245 C1080 232 1150 245 1200 240 V400 H0 Z" fill="#2c1a45"/>
+    <path d="M0 330 C200 300 380 340 600 320 C820 300 1000 340 1200 315 V400 H0 Z" fill="#1d1233"/>
+    <g fill="#1d1233">
+      <path d="M1010 248 q6 -70 -2 -128" stroke="#1d1233" stroke-width="10" fill="none" stroke-linecap="round"/>
+      <path d="M1008 122 q-60 -10 -95 24 q48 -6 95 -16 z M1008 122 q55 -22 100 4 q-50 0 -100 4 z M1008 122 q-38 -40 -84 -40 q42 14 84 48 z M1008 122 q30 -46 78 -52 q-36 20 -78 60 z M1008 122 q-6 -50 10 -76 q-2 34 -6 80 z"/>
+      <path d="M1100 262 q4 -48 -2 -88" stroke="#1d1233" stroke-width="8" fill="none" stroke-linecap="round"/>
+      <path d="M1098 176 q-44 -6 -70 18 q36 -4 70 -12 z M1098 176 q40 -16 74 4 q-38 0 -74 4 z M1098 176 q-28 -30 -62 -30 q30 10 62 36 z M1098 176 q22 -34 58 -38 q-26 14 -58 44 z"/>
+      <path d="M150 300 q-5 -60 3 -110" stroke="#1d1233" stroke-width="9" fill="none" stroke-linecap="round"/>
+      <path d="M153 192 q-52 -8 -82 20 q42 -4 82 -14 z M153 192 q48 -18 86 4 q-44 0 -86 4 z M153 192 q-32 -34 -72 -34 q36 12 72 40 z M153 192 q26 -40 66 -44 q-30 16 -66 50 z"/>
+    </g>
+  </svg>
+
+  <!-- garland: five small lanterns that link to Did you know? -->
+  <div class="garland" id="garland" aria-hidden="true"></div>
+
+  <a class="big" id="big" href="#" aria-label="Open today's Name">
+    <span class="chain"></span>
+    <svg viewBox="0 0 120 200" aria-hidden="true">
+      <defs><radialGradient id="g" cx="50%" cy="55%" r="60%"><stop offset="0%" stop-color="#fff8dc"/><stop offset="55%" stop-color="#ffd98a"/><stop offset="100%" stop-color="#f2a65a"/></radialGradient></defs>
+      <circle cx="60" cy="8" r="6" fill="none" stroke="#e9b764" stroke-width="3"/>
+      <path d="M44 34 Q60 10 76 34 Z" fill="#e9b764"/>
+      <rect x="38" y="33" width="44" height="7" rx="2" fill="#b8873a"/>
+      <path d="M30 42 H90 L100 72 L93 140 H27 L20 72 Z" fill="url(#g)"/>
+      <path d="M30 42 H90 L100 72 L93 140 H27 L20 72 Z" fill="none" stroke="#e9b764" stroke-width="3.5" stroke-linejoin="round"/>
+      <path d="M27 126 H93" stroke="#b8873a" stroke-width="2" opacity=".7"/>
+      <text id="bigAr" x="60" y="98" text-anchor="middle" font-family="Amiri, serif" font-weight="700" font-size="23" fill="#4a2a0a" direction="rtl"></text>
+      <path d="M27 140 H93 L82 156 H38 Z" fill="#e9b764"/>
+      <rect x="46" y="156" width="28" height="6" rx="2" fill="#b8873a"/>
+      <path d="M60 162 V184" stroke="#e9b764" stroke-width="2.5"/><circle cx="60" cy="188" r="4" fill="#e9b764"/>
+    </svg>
+    <span class="tag"><span>Today:</span> <span id="bigTr" style="color:inherit"></span></span>
+  </a>
+
+  <div class="bug">
+    <svg viewBox="0 0 120 120" aria-hidden="true">
+      <ellipse class="glow" cx="38" cy="82" rx="30" ry="26" fill="#ffd36b" opacity=".35"/>
+      <ellipse cx="66" cy="44" rx="20" ry="13" fill="#cfe9f7" opacity=".75" transform="rotate(-25 66 44)"/>
+      <ellipse cx="82" cy="52" rx="17" ry="11" fill="#cfe9f7" opacity=".6" transform="rotate(20 82 52)"/>
+      <ellipse class="glow" cx="40" cy="80" rx="20" ry="18" fill="#ffe08a"/>
+      <ellipse cx="66" cy="72" rx="28" ry="25" fill="#5b3a8c"/>
+      <circle cx="74" cy="66" r="9" fill="#fff"/><circle cx="76" cy="67" r="5" fill="#1d1233"/><circle cx="78" cy="65" r="1.8" fill="#fff"/>
+      <circle cx="58" cy="66" r="8" fill="#fff"/><circle cx="60" cy="67" r="4.5" fill="#1d1233"/><circle cx="61.5" cy="65" r="1.6" fill="#fff"/>
+      <path d="M62 80 q6 6 12 0" stroke="#1d1233" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+      <circle cx="53" cy="78" r="3.5" fill="#e86f8a" opacity=".6"/><circle cx="82" cy="78" r="3.5" fill="#e86f8a" opacity=".6"/>
+      <path d="M62 48 q-6 -16 -16 -20" stroke="#5b3a8c" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="45" cy="27" r="4" fill="#ffd36b"/>
+      <path d="M74 48 q4 -16 14 -22" stroke="#5b3a8c" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="89" cy="25" r="4" fill="#ffd36b"/>
+    </svg>
+    <p class="bubble" id="bubble"></p>
+  </div>
+</section>
+
+<!-- ================= SHEET ================= -->
+<style>
+.sheet{position:relative;z-index:5;margin-top:-56px;background:var(--parchment);border-radius:32px 32px 0 0;padding:30px 20px 48px;box-shadow:0 -12px 40px -10px rgba(0,0,0,.45);min-height:50vh}
+.in{max-width:720px;margin:0 auto}
+.sheet h2{font:700 24px/1.15 'Reem Kufi',sans-serif;color:var(--ink);margin:0 0 6px}
+.sheet .sub{color:var(--ink-soft);font-size:15px;margin-bottom:14px}
+.block+.block{margin-top:34px}
+</style>
+<main class="sheet"><div class="in">
+
+<!-- feelings -->
+<style>
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 16px 0 12px;border-radius:999px;border:2px solid #eadfc6;background:#fff;color:var(--ink);font-weight:700;font-size:15px;cursor:pointer;box-shadow:0 3px 0 #eadfc6;transition:transform .08s ease}
+.chip:active{transform:translateY(2px);box-shadow:0 1px 0 #eadfc6}
+.chip i{width:12px;height:12px;border-radius:50%;flex:none}
+.chip[aria-pressed=true]{border-color:var(--ink);box-shadow:0 3px 0 var(--ink)}
+.answer{display:none;margin-top:14px;align-items:center;gap:14px;padding:16px;border-radius:22px;background:linear-gradient(160deg,#3b2156,#2a1f3d);color:var(--parchment)}
+.answer.on{display:flex}
+.answer .a{font:700 40px/1 'Amiri',serif;color:#fbe2a7;text-shadow:0 0 18px rgba(233,183,100,.5);flex:none;width:110px;text-align:center}
+.answer p{font-size:15px;line-height:1.45}
+.answer b{color:var(--brass)}
+.go{display:inline-flex;align-items:center;justify-content:center;min-height:44px;margin-top:10px;padding:0 18px;border-radius:14px;font-weight:800;font-size:14.5px;background:var(--brass);color:var(--ink);box-shadow:0 4px 0 var(--brass-deep)}
+</style>
+<section class="block">
+  <h2>Something heavy today?</h2>
+  <p class="sub">Pick what you're feeling. There's a Name for it.</p>
+  <div class="chips" id="chips"></div>
+  <div class="answer" id="answer" aria-live="polite"></div>
+</section>
+
+<!-- later today -->
+<style>
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.card{position:relative;display:flex;flex-direction:column;border-radius:26px;overflow:hidden;min-height:230px;box-shadow:0 14px 28px -14px rgba(42,31,61,.45);transition:transform .15s ease}
+.card:hover{transform:translateY(-3px)}
+.card .art{height:118px;position:relative}
+.card .art svg{position:absolute;inset:0;width:100%;height:100%}
+.card .body{padding:14px 16px 16px;background:#fff;flex:1;display:flex;flex-direction:column}
+.card h3{font:700 21px/1.1 'Reem Kufi',sans-serif}
+.card p{font-size:13.5px;color:var(--ink-soft);margin-top:4px;line-height:1.4}
+.pill{align-self:flex-start;margin-top:auto;padding-top:10px;font-size:13px;font-weight:800}
+@media (max-width:420px){.card{min-height:220px}.card .art{height:100px}}
+</style>
+<section class="block">
+  <h2>For later today</h2>
+  <p class="sub">For the afternoon slump, and for after iftar.</p>
+  <div class="cards">
+    <a class="card" href="zumar-nuggets.html">
+      <div class="art" style="background:linear-gradient(180deg,#1c1640,#3b2156)">
+        <svg viewBox="0 0 200 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <path d="M0 14 Q100 46 200 14" stroke="#b8873a" stroke-width="1.5" fill="none"/>
+          <g id="mini"></g>
+        </svg>
+      </div>
+      <div class="body"><h3>Did you know?</h3><p>Five short facts from the Sunnah and Seerah. Then it stops.</p><span class="pill" style="color:var(--teal-deep)">Read today's five</span></div>
+    </a>
+    <a class="card" href="zumar-games.html">
+      <div class="art" style="background:radial-gradient(80% 90% at 50% 110%,rgba(242,166,90,.6),transparent 70%),linear-gradient(180deg,#1c1640,#3b2156)">
+        <svg viewBox="0 0 200 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <g transform="translate(62 6)"><path d="M10 0 V16" stroke="#e9b764" stroke-width="1.5"/><path d="M2 20 H18 L21 30 L19 56 H1 L-1 30 Z" fill="#3fb8a6" stroke="#e9b764" stroke-width="2"/><path d="M1 56 H19 L16 62 H4 Z" fill="#e9b764"/></g>
+          <g transform="translate(118 14)"><path d="M10 0 V16" stroke="#e9b764" stroke-width="1.5"/><path d="M2 20 H18 L21 30 L19 56 H1 L-1 30 Z" fill="#e86f8a" stroke="#e9b764" stroke-width="2"/><path d="M1 56 H19 L16 62 H4 Z" fill="#e9b764"/></g>
+          <path d="M0 112 C50 96 100 104 200 98 V120 H0 Z" fill="#1d1233"/>
+        </svg>
+      </div>
+      <div class="body"><h3>Games</h3><p>Who Am I? and a team quiz board for the whole family.</p><span class="pill" style="color:var(--rose-deep)">Play after iftar</span></div>
+    </a>
+  </div>
+</section>
+
+<!-- names -->
+<style>
+.names{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 12px;margin:0 -2px}
+.name{flex:0 0 min(200px,58%);scroll-snap-align:start;border-radius:24px;padding:18px 16px 16px;background:linear-gradient(165deg,#3b2156,#1c1640);color:var(--parchment);box-shadow:0 12px 24px -14px rgba(42,31,61,.6);display:flex;flex-direction:column;gap:2px;transition:transform .15s ease}
+.name:hover{transform:translateY(-3px)}
+.name .a{font:700 42px/1.3 'Amiri',serif;color:#fbe2a7;text-shadow:0 0 18px rgba(233,183,100,.45);text-align:center;margin-bottom:6px}
+.name .n{font:700 18px/1.2 'Reem Kufi',sans-serif}
+.name .m{font-size:13.5px;color:rgba(251,243,226,.7)}
+.name.today{box-shadow:0 0 0 3px var(--brass),0 12px 24px -14px rgba(42,31,61,.6)}
+.foot{margin-top:28px;text-align:center;font-size:13.5px;color:var(--ink-soft)}
+</style>
+<section class="block">
+  <h2>Your Names</h2>
+  <p class="sub">Three so far. More arrive through Ramadan.</p>
+  <div class="names" id="names"></div>
+  <p class="foot">Every verse, hadith and quote links to its source.</p>
+</section>
+
+</div></main>
+
+<script>
+{
+  const NAMES = [
+    { id: 'wakeel', ar: 'الْوَكِيلُ', tr: 'Al-Wakeel', short: 'The Trustee & Guardian', hint: 'the One you can hand everything to', href: 'al-wakeel-card.html' },
+    { id: 'fattah', ar: 'الْفَتَّاحُ', tr: 'Al-Fattah', short: 'The Opener', hint: 'the One who opens closed doors', href: 'al-fattah-card.html' },
+    { id: 'jabbar', ar: 'الْجَبَّارُ', tr: 'Al-Jabbar', short: 'The Compeller, the Mender', hint: 'the One who mends what is broken', href: 'al-jabbar-card.html' }
+  ];
+  const FEELINGS = [
+    { f: 'Anxious', to: 'wakeel', c: '#3fb8a6' }, { f: 'Overwhelmed', to: 'wakeel', c: '#3fb8a6' }, { f: 'Lonely', to: 'wakeel', c: '#3fb8a6' },
+    { f: 'Stuck', to: 'fattah', c: '#e9b764' }, { f: 'Waiting', to: 'fattah', c: '#e9b764' }, { f: 'Wronged', to: 'fattah', c: '#e9b764' },
+    { f: 'Broken', to: 'jabbar', c: '#e86f8a' }, { f: 'Hurting', to: 'jabbar', c: '#e86f8a' }
+  ];
+  const byId = id => NAMES.find(n => n.id === id);
+
+  /* stars */
+  let s = '';
+  for (let i = 0; i < 110; i++) s += `<circle cx="${Math.random()*100}%" cy="${Math.random()*62}%" r="${Math.random()*1.3+.3}" fill="#fff6dc" opacity="${Math.random()*.6+.25}"/>`;
+  document.getElementById('stars').innerHTML = s;
+
+  /* today's Name */
+  const d = new Date();
+  const day = Math.floor((d - new Date(d.getFullYear(), 0, 0)) / 86400000);
+  const t = NAMES[day % NAMES.length];
+  document.getElementById('big').href = t.href;
+  document.getElementById('bigAr').textContent = t.ar;
+  document.getElementById('bigTr').textContent = t.tr;
+  const hour = d.getHours();
+  const hello = hour < 12 ? 'Good morning!' : hour < 17 ? 'Assalamu alaikum!' : 'Ramadan evenings are the best.';
+  document.getElementById('bubble').innerHTML = `${hello} Today's Name is <b>${t.tr}</b>, ${t.hint}. Tap the lantern?`;
+
+  /* garland: small hanging lanterns (wide screens only) */
+  const lan = c => `<svg viewBox="-13 0 26 48"><path d="M-9 2 H9 L12 10 L10 30 H-10 L-12 10 Z" fill="${c}" stroke="#e9b764" stroke-width="2" style="filter:drop-shadow(0 0 8px ${c})"/><path d="M-10 30 H10 L7 36 H-7 Z" fill="#e9b764"/></svg>`;
+  document.getElementById('garland').innerHTML = [[20, 40, '#3fb8a6'], [30, 80, '#e86f8a'], [70, 60, '#e9b764'], [80, 30, '#3fb8a6']]
+    .map(([l, h, c], i) => `<span style="left:${l}%;animation-delay:-${i * 1.3}s"><i style="height:${h}px"></i>${lan(c)}</span>`).join('');
+
+  /* mini lanterns on the Did you know? card */
+  document.getElementById('mini').innerHTML = [30, 65, 100, 135, 170].map((x, i) =>
+    `<g transform="translate(${x} ${14 + Math.sin(Math.PI * x / 200) * 16})"><path d="M0 0 V8" stroke="#b8873a" stroke-width="1"/>
+     <path d="M-7 9 H7 L9 15 L8 31 H-8 L-9 15 Z" fill="#ffd36b" stroke="#e9b764" stroke-width="1.5" style="filter:drop-shadow(0 0 6px #ffd36b)"/>
+     <path d="M-8 31 H8 L6 35 H-6 Z" fill="#e9b764"/></g>`).join('');
+
+  /* feelings */
+  const chips = document.getElementById('chips'), ans = document.getElementById('answer');
+  chips.innerHTML = FEELINGS.map((x, i) => `<button class="chip" data-i="${i}" aria-pressed="false"><i style="background:${x.c}"></i>${x.f}</button>`).join('');
+  chips.addEventListener('click', e => {
+    const b = e.target.closest('.chip'); if (!b) return;
+    chips.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', c === b));
+    const x = FEELINGS[+b.dataset.i], n = byId(x.to);
+    ans.innerHTML = `<span class="a">${n.ar}</span><div><p>Feeling ${x.f.toLowerCase()}? Sit with <b>${n.tr}</b>, ${n.hint}.</p><a class="go" href="${n.href}">Open ${n.tr}</a></div>`;
+    ans.classList.add('on');
+  });
+
+  /* names */
+  document.getElementById('names').innerHTML = NAMES.map(n =>
+    `<a class="name ${n.id === t.id ? 'today' : ''}" href="${n.href}"><span class="a">${n.ar}</span><span class="n">${n.tr}</span><span class="m">${n.id === t.id ? "Today's Name" : n.short}</span></a>`).join('');
+}
+</script>
+</body>
+</html>
